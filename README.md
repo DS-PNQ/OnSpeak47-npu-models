@@ -77,6 +77,16 @@ embedding / LM head (Q6_K in the GGUF) is 8-bit. The conversion is exact
 of the 1.25-bit model, below the 8-bit Hy-MT2 of v2.0.1. Zipformer files are
 byte-identical to v2.0.1. License: `LICENSE-HY-MT2-1.25Bit.txt`.
 
+## Hy-MT2 1.25-bit, 4-bit LM head (v2.3.0-npu)
+
+**v2.3.0-npu** (app graph **REV 9**) is v2.1.0 with the tied embedding / LM
+head quantized to 4 bits (block 64, RTN) instead of 8 bits; the 224 ternary
+linears are unchanged. Same four HY-MT files and I/O; the shared
+`hymt_ar64.sm8850.ctx_qnn.bin` is 0.82 GB (v2.1.0: 0.94 GB), about 116 MB
+less weight read per decoded token. FLORES-200 devtest (250 sentences x 6
+en/vi/zh directions, greedy) COMET-22 87.51 vs 87.55 for v2.1.0. Zipformer
+files are byte-identical to v2.1.0. License: `LICENSE-HY-MT2-1.25Bit.txt`.
+
 ## Qwen3-ASR code-switching ASR (v2.2.0-npu)
 
 **v2.2.0-npu** adds a second ASR (app graph **REV 1** of
